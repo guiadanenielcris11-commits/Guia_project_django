@@ -1,0 +1,88 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}My Social Profile{% endblock %}
+
+{% block content %}
+
+<div class="social-profile">
+
+    <div class="cover">
+        {% if profile.cover_photo %}
+            <img src="{{ profile.cover_photo.url }}" alt="Cover photo">
+        {% endif %}
+    </div>
+
+    <div class="profile-header">
+
+        <div class="profile-photo">
+            <img src="{{ profile.profile_picture.url }}"
+                 alt="Profile picture">
+        </div>
+
+        <div class="profile-info">
+            <h1>{{ user.username }}</h1>
+            <p>{{ profile.bio }}</p>
+            <p>{{ profile.location }}</p>
+
+            <a class="button-link" href="{% url 'update_profile' %}">
+                Edit Profile
+            </a>
+        </div>
+
+    </div>
+
+    <div class="social-columns">
+
+        <div class="card">
+            <h2>About</h2>
+            <p>{{ profile.bio }}</p>
+            <p>{{ profile.location }}</p>
+        </div>
+
+        <div class="feed">
+
+            <div class="card">
+                <h2>Create Post</h2>
+
+                <form method="post" action="{% url 'create_post' %}"
+                      enctype="multipart/form-data">
+                    {% csrf_token %}
+
+                    <textarea name="content"
+                              placeholder="What's on your mind?"
+                              rows="4"></textarea>
+
+                    <input type="file" name="image"
+                           accept="image/*">
+
+                    <button type="submit">Post</button>
+                </form>
+            </div>
+
+            {% for post in posts %}
+                <div class="card post-card">
+                    <h3>{{ post.user.username }}</h3>
+                    <p>{{ post.created_at }}</p>
+
+                    <p>{{ post.content }}</p>
+
+                    {% if post.image %}
+                        <img class="post-image"
+                             src="{{ post.image.url }}"
+                             alt="Post image">
+                    {% endif %}
+                </div>
+            {% empty %}
+                <div class="card">
+                    <p>No posts yet.</p>
+                </div>
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

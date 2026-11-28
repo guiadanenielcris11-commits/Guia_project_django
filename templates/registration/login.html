@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    Login
+{% endblock %}
+
+{% block content %}
+<div class="card auth-card">
+    <h1 class="welcome-back"> Welcome to back!</h1>
+    <p> Please enter your credentials to log in.</p>
+    
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Login</button>
+    </form>
+    <p> Don't have an account? 
+        <a href="{% url 'register' %}">Register here</a>.
+    </p>
+</div>
+{% endblock %}

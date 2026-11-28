@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}Student Information{% endblock %}
+{% block content %}
+<div class="card">
+    <h1>{{student.first_name}} {{student.last_name}}</h1>
+    <p>Details of the selected student</p>
+    <h2>Personal Information</h2>
+    <p><strong>Student ID:</strong> {{ student.student_id }}</p>
+    <p><strong>Email:</strong> {{ student.email }}</p>
+    <p><strong>Birth Date:</strong> {{ student.birth_date }}</p>
+    <p><strong>Gender:</strong> {{student.gender}} </p>
+    <p><strong>Address:</strong> {{ student.address }}</p>
+
+    <h2>Educational Information</h2>
+    <p><strong>Course:</strong> {{ student.course }}</p>
+    <p><strong>Background:</strong> {{ student.educational_background }}</p>
+
+    <h2>Guardian Information</h2>
+    <p><strong>Guardian:</strong>{{student.guardian_name}}</p>
+    <p><strong>Contact:</strong>{{student.guardian_contact}}</p>
+
+    <a href="[% url 'student_list' %]">Back to Student List</a>
+
+</div>
+{% endblock %}

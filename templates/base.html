@@ -1,0 +1,43 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Guia MY App{% endblock %}</title>
+    <link rel="stylesheet" type="text/css" href="{% static 'css/style.css' %}">
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Black+Ops+One&family=Rajdhani:wght@700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <img src="{% static 'images/logo.jpeg' %}" 
+                alt="Logo" width="30px" height="30px">
+                <h1 class="military"> Guia My App</h1>
+            </div>
+            <ul class="base_ul_li">
+                {% if user.is_authenticated %}
+                <li><a href="/">Dashboard</a></li>
+                <li><a href="/games/">Games</a></li>
+                <li><a href="/students/">Students</a></li>
+                <li><a href="/social/">Social Profile</a></li>
+                <li><a href="{% url 'logout' %}">Logout</a></li>
+                {% else %}
+                <div class="registration_menu">
+                <li><a href="{% url 'login' %}">Login</a></li>
+                <li><a href="{% url 'register' %}">Register</a></li>
+                </div>
+                {% endif %}
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        {% block content %}{% endblock %}
+    </main>
+    <footer class="footer_base">
+        <p>&copy; 2026 Guia | My App. All rights reserved.</p>
+    </footer>
+</body>
+</html>

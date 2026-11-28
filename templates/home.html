@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1>Welcome, {{ user.username }}!</h1>
+    <p>Welcome to your GameVillain Django Web Application.</p>
+</div>
+
+<div class="social-columns">
+
+    <div class="card">
+        <h2>Game Store API</h2>
+        <p>Explore game products.</p>
+        <a href="/games/products/">Open API</a>
+    </div>
+
+    <div class="card">
+        <h2>Online Enrollment</h2>
+        <p>View student information.</p>
+        <a href="{% url 'student_list' %}">View Students</a>
+    </div>
+
+    <div class="card">
+        <h2>Social Profile</h2>
+        <p>Manage your profile and posts.</p>
+        <a href="{% url 'profile' %}">Open Profile</a>
+    </div>
+
+</div>
+{% endblock %}
